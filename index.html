@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya | Desain Modern</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<style>
+  /* --- CSS UNTUK ANIMASI JAVASCRIPT --- */
+
+/* Gaya Awal untuk Elemen yang akan di Fade-in */
+.fade-item {
+    opacity: 0;
+    transform: translateY(20px); /* Pindahkan sedikit ke bawah */
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out; /* Durasi transisi */
+}
+
+/* Gaya Akhir (Ketika JS menambahkan kelas 'fade-in') */
+.fade-item.fade-in {
+    opacity: 1;
+    transform: translateY(0); /* Kembali ke posisi semula */
+}
+
+  /* VARIABEL CSS (CUSTOM PROPERTIES) */
+:root {
+    --color-dark: #111112; /* Latar belakang gelap */
+    --color-light: #f4f4f4; /* Teks terang */
+    --color-accent: #00DC82; /* Aksen neon/kuning-hijau */
+    --color-secondary-dark: #222224; /* Warna sedikit lebih terang untuk elemen gelap */
+    --font-heading: 'Roboto', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-light);
+    background-color: var(--color-dark);
+    line-height: 1.6;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+/* TYPOGRAPHY */
+h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--color-light);
+}
+
+h1 {
+    font-size: 4rem; /* Ukuran font besar untuk Hero */
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.pre-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.section-title {
+    margin-bottom: 2rem;
+}
+
+/* TOMBOL */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 2px solid var(--color-accent);
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--color-light);
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    border-color: var(--color-light);
+}
+
+/* HEADER & NAVIGASI */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--color-dark); /* Agar navigasi tetap terlihat */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo .highlight {
+    color: var(--color-accent);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--color-light);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    position: relative;
+    padding-top: 5rem; /* Menjaga konten dari navigasi */
+}
+
+.hero-content {
+    z-index: 5;
+    padding: 0 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8; /* Sedikit lebih redup agar teks lebih menonjol */
+    z-index: 1;
+}
+
+/* ABOUT SECTION */
+.about {
+    background-color: var(--color-secondary-dark);
+    padding: 5rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--color-light);
+}
+
+.about-image {
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--color-dark); /* Placeholder jika gambar tidak ada */
+}
+
+/* FOOTER */
+footer {
+    padding: 2rem 3rem;
+    background-color: var(--color-dark);
+    border-top: 1px solid var(--color-secondary-dark);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.footer-content .copy-right .highlight {
+  color: var(--color-accent);
+}
+
+.social-links a {
+    color: var(--color-light);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 3rem;
+    }
+    .hero-content {
+        width: 100%;
+    }
+    .hero-image {
+        opacity: 0.2; /* Lebih transparan di layar kecil */
+    }
+    .about-grid {
+        grid-template-columns: 1fr; /* Kolom tunggal */
+    }
+    .about-image {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem 2rem;
+    }
+    nav ul {
+        padding-top: 0.5rem;
+    }
+    nav ul li a {
+        margin-left: 1rem;
+    }
+    .hero-content {
+        padding: 0 2rem;
+        text-align: center;
+        align-items: center;
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+    .about, footer {
+        padding: 3rem 0;
+    }
+    .container {
+        padding: 0 2rem;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .social-links {
+        margin-top: 1rem;
+    }
+}
+</style>
+
+<script>
+/**
+ * 1. SMOOTH SCROLLING UNTUK NAVIGASI
+ * Membuat guliran halaman mulus ketika tautan navigasi diklik.
+ */
+document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault(); // Mencegah perilaku default (melompat)
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        // Menggunakan scrollIntoView dengan opsi 'smooth'
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+/**
+ * 2. FADE-IN ON SCROLL (Animasi Saat Muncul)
+ * Membuat elemen muncul perlahan (fade-in) ketika masuk ke viewport.
+ */
+
+// Menambahkan kelas 'fade-item' ke elemen yang ingin dianimasikan di HTML
+const fadeItems = document.querySelectorAll('.hero, .about .container, footer');
+
+const observerOptions = {
+    root: null, // Menggunakan viewport sebagai root
+    rootMargin: '0px',
+    threshold: 0.1 // Ketika 10% elemen terlihat
+};
+
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            // Jika elemen masuk viewport, tambahkan kelas 'fade-in'
+            entry.target.classList.add('fade-in');
+            // Hentikan pengamatan setelah muncul agar tidak berulang
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+// Mengamati setiap elemen yang ditandai
+fadeItems.forEach(item => {
+    // Tambahkan kelas default 'fade-item' (untuk styling awal)
+    item.classList.add('fade-item');
+    observer.observe(item);
+});
+</script>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="highlight">PROF</span>ILE
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">TENTANG</a></li>
+                <del>
+                  <li><a href="#projects">PROJECTS</a></li>
+                </del>
+                <del>
+                  <li><a href="#contact">KONTAK</a></li>
+                </del>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="pre-title">Kerjainnya kalo ada mood</p>
+            <h1>ARYA<br>NAFIS HIBRIZI</h1>
+            <a href="#about" class="btn">PELAJARI LEBIH LANJUT</a>
+        </div>
+        <div class="hero-image" style="background-image: url('https://via.placeholder.com/1200x800/111112/D2FF00?text=GAMBAR+PROFIL+UTAMA');"></div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <p class="section-subtitle">TENTANG SAYA</p>
+            <h2 class="section-title">JOURNEY</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Qui laudantium adipisci repellat commodi totam voluptate reprehenderit dolorum odit voluptatem tempore!</p>
+                    <!-- <p>Visi saya adalah untuk [Tujuan Visi Anda]. Di luar pekerjaan, saya adalah seorang kreator konten aktif di [Platform], yang senang terhubung dengan penggemar dan audiens saya dengan cara yang autentik.</p> -->
+                    <del>
+                      <a href="#" class="btn-secondary">LIHAT STATISTIK</a>
+                    </del>
+                </div>
+                <div class="about-image" style="background-image: url('https://via.placeholder.com/600x400/111112/D2FF00?text=GAMBAR+DETAIL+PROFIL');"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+          <div class="copy-right">
+            &copy; <span class="highlight">2024 ARYA NAFIS HIRIZI</span>
+          </div>
+          <div class="social-links">
+            <del>
+              <a href="#">INSTAGRAM</a>
+              <a href="#">X (TWITTER)</a>
+            </del>
+          </div>
+        </div>
+    </footer>
+
+</body>
+</html>
